@@ -34,13 +34,21 @@ export default function GroupsReferencePage() {
           <li>A lead in a group stays in All leads. One lead can be in several groups.</li>
           <li>Deleting a group deletes the list, not its leads.</li>
           <li>A hook with <B>Add lead to group</B> set adds every lead it catches to that group.</li>
-          <li>The group&apos;s creator, or an owner or admin, can rename or delete it. A group set to Only me is visible to its creator only.</li>
+          <li>
+            Anyone on the site, members included, can make a group and add or remove leads in any group they can see. Renaming it, changing who
+            sees it and deleting it is for the group&apos;s creator, or an owner or admin.
+          </li>
+          <li>A group set to Only me is visible to its creator only.</li>
         </UL>
       </Section>
 
       <Section title="Limits and troubleshooting">
         <UL>
-          <li>Up to 30 groups per site.</li>
+          <li>
+            Up to 30 groups per site. Teammates&apos; Only me groups count too, so you can reach the limit while seeing fewer than 30 tabs. Past
+            it, making a group says &quot;This site has 30 groups, the most there can be. Delete one to make another.&quot;
+          </li>
+          <li>A group name is at most 40 characters; the name box stops there.</li>
           <li>An empty group shows &quot;This group is empty.&quot; Add leads from All leads.</li>
           <li>A teammate cannot see a group set to Only me. Change it to Teammates.</li>
         </UL>

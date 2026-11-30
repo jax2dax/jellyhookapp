@@ -443,3 +443,13 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - Checked against `app/platform/network/NetworkClient.jsx` (invite card and Remove only when isOwner, inviteMember with
   no role), `lib/actions/settings.actions.js` (setMemberRole and transferOwnership exist but no screen calls them),
   `lib/settings/sections.js` (no team section; General), `lib/tracking/permissions.js`. No marketing claim. tsc and docs:check pass.
+
+## 2026-11-29 docs: Lead groups, who can do what and the limits
+- Page: `app/docs/reference/groups/page.tsx`. Before: "The group's creator, or an owner or admin, can rename or delete
+  it"; limits: "Up to 30 groups per site". After: anyone on the site, members included, can make a group and add or
+  remove leads in groups they can see; renaming, changing who sees it and deleting stay with the creator, owner or
+  admin. The 30 count includes teammates' Only me groups (so the limit can be hit while fewer tabs show), with the exact
+  message; a name is at most 40 characters.
+- Checked against `lib/actions/groups.action.ts` (who() accepts any active member, GROUP_LIMIT counted over every group
+  of the site, updateGroup/deleteGroup creator or owner/admin, name sliced to 40) and `components/leads/LeadGroups.tsx`
+  (maxLength 40). No marketing claim. tsc and docs:check pass.

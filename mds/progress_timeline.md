@@ -2139,3 +2139,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
   Team page; everyone joins as a member; no button yet for admin or ownership transfer. Gap for the founder: the server
   already has setMemberRole and transferOwnership (lib/actions/settings.actions.js) and admins are allowed to invite,
   but no screen offers them, so an owner can never leave a site.
+
+## 2026-11-29: Lead groups docs, permissions and limits
+- /docs/reference/groups now says members can make groups and add or remove leads, and that the 30-group limit counts
+  teammates' private groups too. Name limit 40 characters.
