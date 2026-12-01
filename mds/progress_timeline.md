@@ -2143,3 +2143,8 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-11-29: Lead groups docs, permissions and limits
 - /docs/reference/groups now says members can make groups and add or remove leads, and that the 30-group limit counts
   teammates' private groups too. Name limit 40 characters.
+
+## 2026-12-01: Team page asks before removing someone
+- The X on the Team page now asks in the row (Keep / Remove) instead of removing at once. Each row shows the role
+  instead of a "Joined" date that was really the invite date (getMembers does not read joined_at; showing the real
+  join date needs it added to the select in lib/actions/settings.actions.js). Docs updated in the same change.

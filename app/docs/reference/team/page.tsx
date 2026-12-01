@@ -80,8 +80,9 @@ export default function TeamReferencePage() {
         <div>
           <h2 className="ff-display text-xl text-[var(--ink)] mb-3">Removing someone</h2>
           <p className="ff-body text-[14px] leading-relaxed text-[var(--ink-soft)]">
-            The owner can remove anyone else from the Team page. Members and admins can also leave on their own from Settings → General →
-            Your access.
+            The owner can remove anyone else from the Team page: the X next to a person asks &quot;Remove from this site?&quot; in their row,
+            and only Remove goes ahead (Keep backs out). The same X clears a declined invite. Each row says the person&apos;s role: Owner, Admin
+            or Member. Members and admins can also leave on their own from Settings → General → Your access.
           </p>
         </div>
 

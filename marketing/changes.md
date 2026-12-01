@@ -453,3 +453,12 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - Checked against `lib/actions/groups.action.ts` (who() accepts any active member, GROUP_LIMIT counted over every group
   of the site, updateGroup/deleteGroup creator or owner/admin, name sliced to 40) and `components/leads/LeadGroups.tsx`
   (maxLength 40). No marketing claim. tsc and docs:check pass.
+
+## 2026-12-01 app + docs: Team page, two-click remove and the role on each row
+- Screen: `app/platform/network/NetworkClient.jsx` (the Team page). Before: the X next to a teammate removed them at
+  once; each row's second line said "Joined <date>" from created_at, which is when the invite was sent, and never said
+  the role. After: the X asks "Remove from this site? They lose access to its data." in the row with Keep (focused) and
+  Remove; for a declined invite "Clear this declined invite?" with Clear; the second line is the role (Owner, Admin,
+  Member); the X has an aria-label naming the person.
+- Docs: `app/docs/reference/team/page.tsx` "Removing someone" describes the confirm step and the role line.
+  `mds/documentation/doc_source_map.md` team row brought up to date. No marketing claim. tsc and docs:check pass.

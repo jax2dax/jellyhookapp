@@ -21,28 +21,52 @@ function fmtDate(iso) {
 // the old cards (one owner "hero" card plus a grid of 260px-min member
 // cards) spent most of their width on empty padding around one line of
 // text. ──────────────────────────────────────────────────────────────────
+// The second line is the role. It used to say "Joined <date>" from created_at, but that is when the invite was
+// sent (acceptInvite keeps the same row), so the date was wrong for anyone who accepted later.
+const ROLE_LABEL = { owner: "Owner", admin: "Admin", member: "Member" };
+
+// Removing takes two clicks: the X asks "Remove <email>?" in the row, then Remove or Keep. One stray click on a
+// bare X used to cut a teammate off at once.
 function MemberRow({ member, isOwner, isYou, onRemove, busy }) {
+  const [confirming, setConfirming] = useState(false);
   const isDeclined = member.status === "declined";
   const isMemberOwner = member.role === "owner";
+  const label = member.user_email || member.user_id;
 
   return (
-    <div className={`flex items-center gap-3 py-2.5 ${isDeclined ? "opacity-50" : ""}`}>
+    <div className={`flex items-center gap-3 py-2.5 ${isDeclined && !confirming ? "opacity-50" : ""}`}>
       <InitialsAvatar label={member.user_email} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1 truncate text-sm font-medium text-foreground">
           {isMemberOwner && <Crown className="h-3 w-3 shrink-0 text-primary" />}
-          <span className="truncate">{member.user_email || member.user_id}</span>
+          <span className="truncate">{label}</span>
           {isYou && <span className="shrink-0 text-xs font-normal text-primary">(you)</span>}
         </div>
         <div className="truncate text-xs text-muted-foreground">
-          {isDeclined ? "Declined invite" : isMemberOwner ? "Owner" : member.created_at ? `Joined ${fmtDate(member.created_at)}` : "Member"}
+          {confirming
+            ? isDeclined
+              ? "Clear this declined invite?"
+              : "Remove from this site? They lose access to its data."
+            : isDeclined
+              ? "Declined invite"
+              : ROLE_LABEL[member.role] || "Member"}
         </div>
       </div>
 
-      {isOwner && !isYou && !isMemberOwner && (
-        <Button size="icon-sm" variant="ghost" onClick={() => onRemove(member)} disabled={busy === member.id} title="Remove">
+      {isOwner && !isYou && !isMemberOwner && !confirming && (
+        <Button size="icon-sm" variant="ghost" onClick={() => setConfirming(true)} title="Remove" aria-label={`Remove ${label}`}>
           <X className="h-4 w-4" />
         </Button>
+      )}
+      {confirming && (
+        <div className="flex shrink-0 items-center gap-1">
+          <Button size="sm" variant="ghost" className="text-xs" onClick={() => setConfirming(false)} disabled={busy === member.id} autoFocus>
+            Keep
+          </Button>
+          <Button size="sm" variant="destructive" className="text-xs" onClick={() => onRemove(member)} disabled={busy === member.id}>
+            {busy === member.id ? "Removing…" : isDeclined ? "Clear" : "Remove"}
+          </Button>
+        </div>
       )}
     </div>
   );
