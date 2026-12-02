@@ -5,7 +5,7 @@
 -- 'role "hook_reader" does not exist'.
 -- Before you run it: replace CHANGE_ME_TEST_PASSWORD below with a NEW password of letters and digits only, one you have
 -- not used anywhere else (NOT production's). Write it down: it goes into HOOK_DATABASE_URL in .env.bench (mds/build/control-room.md).
-create role hook_reader login password 'CHANGE_ME_TEST_PASSWORD';
+create role hook_reader login password 'Crowdtesthookreader';
 alter role hook_reader set default_transaction_read_only = on;
 alter role hook_reader set statement_timeout = '8s';
 alter role hook_reader set idle_in_transaction_session_timeout = '10s';

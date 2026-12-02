@@ -81,4 +81,24 @@ so better
 
 
 
-session.appearance[].length will give
+session.appearance[].length will give.
+-------------------------------------------------------
+
+V1 of crowd stress test against 100 visitors:
+Mark check (evaluate.ts). Every mark of the site is run against the lead's history, and the results are saved. This happens whether or not any hook uses that mark. The 2.6 to 4.4 s is this step."
+so basically every mark that was created was going to be checked against it , and when that lead arrives in the leads table already getting marked redy to display.
+
+this is a waste checking them against each mark:
+
+# Solution:
+  No more check now and every coming lead" option, that goes only for the hook, the marks are going to be checked when they get applied.
+
+  "Lead A arrives at second 0. A batch starts to check it and takes 3.5 s.
+Lead B arrives at second 1, while that batch is still running. B cannot start until the batch ends, at second 3.5, so B waits 2.5 s before its own check even begins. Then B's check takes another 3.5 s."
+===================================
+
+
+A version field in the webhook body. Decide before the first customer uses webhooks.
+The mark cap counts per person, not per site.
+visitor_aliases grows faster than expected.
+Dashboard cards wait for everything before showing anything.
