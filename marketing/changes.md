@@ -462,3 +462,15 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
   Member); the X has an aria-label naming the person.
 - Docs: `app/docs/reference/team/page.tsx` "Removing someone" describes the confirm step and the role line.
   `mds/documentation/doc_source_map.md` team row brought up to date. No marketing claim. tsc and docs:check pass.
+
+## 2026-12-02 app: lead profile (i) texts match how the numbers are counted
+- Screen: `components/leads/LeadStatsCard.tsx` (the lead page's activity card). Closes the "found, not changed" note of
+  2026-11-20. Before / after of the (i) texts:
+  - Visits: "How many separate visits (sessions) this person has made to your site." + "A new visit starts after 30
+    minutes away."
+  - Time engaged: "Total time this person had one of your pages open, across every visit." -> counted only while the
+    page was the one in front of them; a background tab adds nothing; time between visits not included.
+  - Avg scroll: "How far down each page they scrolled, on average, as a share of the page." -> where they were on each
+    page when they left it, averaged; not the deepest point; the visit chart shows the deepest point.
+- Same rules as `/docs/reference/lead-profile` (Activity stats) already states; checked against
+  `lib/algorithms/leadProfile.js` (totalEngagedMs, avgScrollPct from scroll_depth). No docs change needed. tsc passes.

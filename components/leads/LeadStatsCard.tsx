@@ -47,7 +47,7 @@ export function LeadStatsCard({ totalVisits, totalPageViews, totalEngagedMs, avg
   return (
     <Card className="overflow-hidden">
       <CardContent className="grid grid-cols-2 divide-x divide-y p-0 sm:grid-cols-3 sm:divide-y-0 lg:grid-cols-6 [&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(n+3)]:border-t-0 sm:[&>*:nth-child(n+4)]:border-t lg:[&>*:nth-child(n+4)]:border-t-0">
-        <Cell icon={Repeat} label="Visits" info="How many separate visits (sessions) this person has made to your site." sub={totalVisits === 1 ? "a single visit" : "sessions on this site"}>
+        <Cell icon={Repeat} label="Visits" info="How many separate visits (sessions) this person has made to your site. A new visit starts after 30 minutes away." sub={totalVisits === 1 ? "a single visit" : "sessions on this site"}>
           {totalVisits}
         </Cell>
         <Cell icon={Eye} label="Page views" info="Every page this person opened, across all their visits." sub="across all visits">
@@ -69,13 +69,13 @@ export function LeadStatsCard({ totalVisits, totalPageViews, totalEngagedMs, avg
         >
           {pagesPerVisit != null ? (Number.isInteger(pagesPerVisit) ? pagesPerVisit : pagesPerVisit.toFixed(1)) : "–"}
         </Cell>
-        <Cell icon={Clock} label="Time engaged" info="Total time this person had one of your pages open, across every visit." sub="total time on page">
+        <Cell icon={Clock} label="Time engaged" info="Time on your pages across every visit, counted only while the page was the one in front of them. A background tab adds nothing, and time between visits is not included." sub="total time on page">
           {formatDuration(totalEngagedMs)}
         </Cell>
         <Cell
           icon={MousePointerClick}
           label="Avg scroll"
-          info="How far down each page they scrolled, on average, as a share of the page."
+          info="Where they were on each page when they left it, as a share of the page, averaged over their page views. Not the deepest point: reading to the bottom and scrolling back up counts lower. The visit chart shows the deepest point."
           accent="#22c55e"
           sub={
             <span className="block h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden>

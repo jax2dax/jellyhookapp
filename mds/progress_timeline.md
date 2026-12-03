@@ -2148,3 +2148,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 - The X on the Team page now asks in the row (Keep / Remove) instead of removing at once. Each row shows the role
   instead of a "Joined" date that was really the invite date (getMembers does not read joined_at; showing the real
   join date needs it added to the select in lib/actions/settings.actions.js). Docs updated in the same change.
+
+## 2026-12-02: lead profile (i) texts fixed
+- Avg scroll, Time engaged and Visits on the lead page's activity card now say how they are really counted (exit
+  scroll position, only the page in front, 30 minutes away starts a new visit), matching the lead profile docs.
