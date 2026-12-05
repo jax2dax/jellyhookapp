@@ -2152,3 +2152,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-12-02: lead profile (i) texts fixed
 - Avg scroll, Time engaged and Visits on the lead page's activity card now say how they are really counted (exit
   scroll position, only the page in front, 30 minutes away starts a new visit), matching the lead profile docs.
+
+## 2026-12-05: Visits over time, All Time and the last bar explained
+- The chart's (i) and the dashboard docs now say how All Time is split (about 12 equal bars since the first visit) and
+  that the last bar is the period still in progress.

@@ -173,8 +173,9 @@ export function VisitsOverTimeChart({ siteId, defaultWindow = '7d' }: { siteId: 
             <CardTitle className="flex items-center gap-2 text-lg">
               <Users className="h-4 w-4 text-muted-foreground" /> Visits Over Time
               <InfoTip label="About Visits Over Time">
-                Each bar is one period (an hour on Last 24 Hours, a day on 7 days and a month, a week on 3 months). By default it counts every session that
-                started in that period. <b>Unique visitors</b> counts each person once per bar, however many sessions they started in it. <b>Split by</b> colours
+                Each bar is one period (an hour on Last 24 Hours, a day on 7 days and a month, a week on 3 months). All Time splits everything since the
+                first recorded visit into about 12 equal bars, each at least a day. The last bar is the current period, still in progress (drawn
+                brighter when nothing is split), so it can look low until it ends. By default it counts every session that started in that period. <b>Unique visitors</b> counts each person once per bar, however many sessions they started in it. <b>Split by</b> colours
                 each bar by where people came from (referrer), their device or their country: hover a bar to see every colour and its share. The 7 biggest
                 groups get their own colour; the rest are Other.
               </InfoTip>

@@ -474,3 +474,12 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
     page when they left it, averaged; not the deepest point; the visit chart shows the deepest point.
 - Same rules as `/docs/reference/lead-profile` (Activity stats) already states; checked against
   `lib/algorithms/leadProfile.js` (totalEngagedMs, avgScrollPct from scroll_depth). No docs change needed. tsc passes.
+
+## 2026-12-05 app + docs: Visits over time explains All Time and the last bar
+- Screen: `components/charts/visitsOverTime.tsx` (dashboard, the (i) on Visits Over Time). Before: bar size given for
+  24 hours, 7 days, a month and 3 months only; nothing on All Time; the brighter last bar unexplained. After: All Time
+  is everything since the first recorded visit in about 12 equal bars of at least a day; the last bar is the current
+  period, still in progress (drawn brighter when nothing is split), so it can look low until it ends.
+- Docs: `app/docs/reference/dashboard/page.tsx` "Visits over time" says the same.
+- Checked against `lib/actions/visitsOverTime.action.ts` (resolveWindow: 'all' = range / 12, at least DAY) and the
+  isLast opacity in the chart. No marketing claim. tsc and docs:check pass.

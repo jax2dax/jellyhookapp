@@ -115,7 +115,8 @@ export default function DashboardReferencePage() {
       <Section title="Visits over time">
         <P>
           A bar chart of how many sessions started in each period (not how many were open at once). Windows: the last 24 hours (one bar per hour), 7 days or a month
-          (one bar per day), 3 months (one bar per week), or all time.
+          (one bar per day), 3 months (one bar per week), or all time (everything since the first recorded visit, in about 12 equal bars of at least a day each).
+          Without Split by, the current period is drawn brighter than the rest: it is still in progress, so it can look low until it ends.
         </P>
         <UL>
           <li>
