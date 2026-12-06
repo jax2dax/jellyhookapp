@@ -2156,3 +2156,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-12-05: Visits over time, All Time and the last bar explained
 - The chart's (i) and the dashboard docs now say how All Time is split (about 12 equal bars since the first visit) and
   that the last bar is the period still in progress.
+
+## 2026-12-06: dashboard tile (i) texts made consistent
+- The four window tiles now describe the change badge in the same words; Sessions says a visit ends after 30 minutes
+  away. Docs mention the "new" badge.

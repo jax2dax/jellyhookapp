@@ -483,3 +483,13 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - Docs: `app/docs/reference/dashboard/page.tsx` "Visits over time" says the same.
 - Checked against `lib/actions/visitsOverTime.action.ts` (resolveWindow: 'all' = range / 12, at least DAY) and the
   isLast opacity in the chart. No marketing claim. tsc and docs:check pass.
+
+## 2026-12-06 app + docs: dashboard tiles describe their change badge the same way
+- Screen: `app/platform/dashboard/page.jsx` (the (i) on Leads, Conversion rate, Sessions, Page views). Before: "The
+  arrow compares with the window just before" on two tiles, "the same length of time just before it" on Page views,
+  and nothing on what the rate compares with; Sessions did not say when a visit ends. After: every tile says "The badge
+  compares with the window just before" (Leads adds: none on All time, hover for the numbers; the rate: in percentage
+  points); Sessions adds that a new visit starts after 30 minutes away; Page views adds "on every visit".
+- Docs: `app/docs/reference/dashboard/page.tsx` adds that the pill says "new" when the window before had none.
+- Checked against `components/dashboard/WindowStatTile.tsx` (badge with arrow, hover sentence, "new" when prev = 0, no
+  badge on all). No marketing claim. tsc and docs:check pass.

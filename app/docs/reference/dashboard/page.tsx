@@ -45,7 +45,7 @@ export default function DashboardReferencePage() {
           Each tile except Active now has its own window menu: <B>24 hours</B>, <B>7 days</B>, <B>30 days</B> (up to now) or <B>All time</B>. Each tile remembers its
           window in your browser. Next to the number, a pill shows the change from the window just before (the previous 24 hours, 7 days or 30 days): green and up
           for more, red and down for fewer. Hover it for the full sentence, for example &quot;50% fewer form submissions than the previous 24 hours&quot;. The
-          conversion rate changes in percentage points (&quot;1.2 pts&quot;), because a percentage of a percentage misleads. All time has no pill: there is nothing
+          conversion rate changes in percentage points (&quot;1.2 pts&quot;), because a percentage of a percentage misleads. When the window before had none, the pill says <B>new</B> instead of a percentage. All time has no pill: there is nothing
           before it. The (i) beside each title says how that number is counted.
         </P>
 

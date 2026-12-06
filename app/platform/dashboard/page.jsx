@@ -35,7 +35,7 @@ export default async function OverviewPage() {
             label="Leads"
             allowAll
             noun="form submissions"
-            info="Forms submitted in the chosen window: every submission counts, including repeat ones from the same person. The arrow compares with the window just before."
+            info="Forms submitted in the chosen window: every submission counts, including repeat ones from the same person. The badge next to the number compares with the window just before (none on All time); hover it for the numbers."
           />
           <WindowStatTile
             siteId={site.id}
@@ -44,7 +44,7 @@ export default async function OverviewPage() {
             label="Conversion rate"
             allowAll
             noun="conversions"
-            info="Different people who submitted a form, divided by different people who visited, in the chosen window. Each person counts once. The change is in percentage points."
+            info="Different people who submitted a form, divided by different people who visited, in the chosen window. Each person counts once. The badge compares with the window just before, in percentage points."
           />
           <WindowStatTile
             siteId={site.id}
@@ -53,7 +53,7 @@ export default async function OverviewPage() {
             label="Sessions"
             allowAll
             noun="sessions"
-            info="Visits to your site that started in the chosen window (one visit can include many pages). The arrow compares with the window just before."
+            info="Visits to your site that started in the chosen window. One visit can include many pages; a new visit starts after 30 minutes away. The badge compares with the window just before."
           />
           <WindowStatTile
             siteId={site.id}
@@ -62,7 +62,7 @@ export default async function OverviewPage() {
             label="Page views"
             allowAll
             noun="page views"
-            info="Every page opened on your site in the chosen window. The arrow compares with the same length of time just before it."
+            info="Every page opened on your site in the chosen window, on every visit. The badge compares with the window just before."
           />
         </div>
 
