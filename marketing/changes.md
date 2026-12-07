@@ -493,3 +493,11 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - Docs: `app/docs/reference/dashboard/page.tsx` adds that the pill says "new" when the window before had none.
 - Checked against `components/dashboard/WindowStatTile.tsx` (badge with arrow, hover sentence, "new" when prev = 0, no
   badge on all). No marketing claim. tsc and docs:check pass.
+
+## 2026-12-07 app + docs: Leads page, a way out of an empty filter
+- Screen: `components/leads/LeadsTable.tsx`. Before: when filters hid every lead the list said "No leads match this
+  search/date/filter." and the only way back was resetting each control. After: it names what is on ("No leads with
+  these filters: search "anna", sent today, not reviewed yet.") and a "Clear search and filters" button resets the
+  search, date and status in one click (the address bar follows, so Back still works).
+- Docs: `app/docs/reference/leads/page.tsx` "The list itself" describes it. No marketing claim. tsc, eslint and
+  docs:check pass.

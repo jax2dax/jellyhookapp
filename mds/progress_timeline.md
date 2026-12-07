@@ -2160,3 +2160,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-12-06: dashboard tile (i) texts made consistent
 - The four window tiles now describe the change badge in the same words; Sessions says a visit ends after 30 minutes
   away. Docs mention the "new" badge.
+
+## 2026-12-07: Leads page empty filter has a Clear button
+- When search, date and status hide every lead, the Leads table names the filters that are on and offers "Clear search
+  and filters". Docs updated.

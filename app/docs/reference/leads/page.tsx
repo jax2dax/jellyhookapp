@@ -72,7 +72,9 @@ export default function LeadsReferencePage() {
           <h2 className="ff-display text-xl text-[var(--ink)] mb-3">The list itself</h2>
           <p className="ff-body text-[14px] leading-relaxed text-[var(--ink-soft)]">
             Capped to a fixed height with its own scroll rather than stretching the page indefinitely. Click a
-            lead&apos;s name to open their full profile.
+            lead&apos;s name to open their full profile. When your search and filters hide every lead, the list says which
+            ones are on (for example: search &quot;anna&quot;, not reviewed yet) and <strong>Clear search and filters</strong> brings
+            back all leads in one click.
           </p>
         </div>
       </div>

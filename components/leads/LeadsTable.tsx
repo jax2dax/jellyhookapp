@@ -42,6 +42,7 @@ export interface LeadRow {
 
 const DATE_FILTERS = ["all", "today", "custom"] as const;
 const QUALIFY_FILTERS = ["all", "qualified", "junk", "unreviewed"] as const;
+const QUALIFY_LABEL: Record<(typeof QUALIFY_FILTERS)[number], string> = { all: "", qualified: "marked qualified", junk: "marked junk", unreviewed: "not reviewed yet" };
 
 // Local calendar day, not UTC: matches how a person reading "today" on
 // their own dashboard actually thinks about it.
@@ -198,7 +199,36 @@ export function LeadsTable({
 
       {filtered.length === 0 ? (
         <div className="py-6 text-center text-sm text-muted-foreground">
-          {leads.length === 0 ? "No leads yet. Leads appear when visitors submit forms on your site." : "No leads match this search/date/filter."}
+          {leads.length === 0 ? (
+            "No leads yet. Leads appear when visitors submit forms on your site."
+          ) : (
+            // Name what is hiding the leads, and one click to undo all of it (2026-12-07). The old text was
+            // "No leads match this search/date/filter." with no way back but resetting each control by hand.
+            <>
+              <p>
+                No leads with these filters:{" "}
+                {[
+                  url.q.trim() && `search “${url.q.trim()}”`,
+                  dateFilter === "today" && "sent today",
+                  dateFilter === "custom" && "sent in this date range",
+                  qualifyFilter !== "all" && QUALIFY_LABEL[qualifyFilter],
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+                .
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setText("");
+                  setUrl({ q: "", date: "all", from: "", to: "", qualify: "all" });
+                }}
+                className="mt-2 text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Clear search and filters
+              </button>
+            </>
+          )}
         </div>
       ) : (
         <div className="relative">
