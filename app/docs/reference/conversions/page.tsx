@@ -37,6 +37,10 @@ export default function ConversionsReferencePage() {
             the date, so a long list of conversions stays scannable; click anywhere on that line to expand it.
           </p>
           <p className="mt-3 ff-body text-[14px] leading-relaxed text-[var(--ink-soft)]">
+            When a range has no conversions, <span className="text-[var(--ink)]">Show all time</span> switches back to every conversion.
+            If the list cannot load, <span className="text-[var(--ink)]">Try again</span> loads it once more without leaving the page.
+          </p>
+          <p className="mt-3 ff-body text-[14px] leading-relaxed text-[var(--ink-soft)]">
             A lead&apos;s name in this list is colored the same yellow the{" "}
             <Link href="/docs/concepts/session-replay" className="text-[var(--lime)] hover:underline">
               visit chart

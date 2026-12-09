@@ -2164,3 +2164,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-12-07: Leads page empty filter has a Clear button
 - When search, date and status hide every lead, the Leads table names the filters that are on and offers "Clear search
   and filters". Docs updated.
+
+## 2026-12-08: Converted leads empty and error states
+- The Conversions page's Converted leads list now offers Show all time on an empty range and Try again on a failed
+  load. Docs updated. The file now passes eslint (a misplaced disable comment fixed).

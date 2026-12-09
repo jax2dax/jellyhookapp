@@ -90,6 +90,8 @@ export function ConvertedLeadsExplorer({ siteId }: { siteId: string }) {
   const [rawData, setRawData] = React.useState<RawConvertedLeadsData | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  // bumped by "Try again" after a failed load, to run the fetch below once more
+  const [attempt, setAttempt] = React.useState(0);
 
   // stable between renders: only a new selection (or custom dates) produces a new range
   const { startIso, endIso } = React.useMemo(() => presetToRange(preset, customStart, customEnd), [preset, customStart, customEnd]);
@@ -101,6 +103,8 @@ export function ConvertedLeadsExplorer({ siteId }: { siteId: string }) {
   // (see lib/chartRangeCache.ts's identical comment).
   React.useEffect(() => {
     let cancelled = false;
+    // Starting a load for a new range (or a retry) is the effect's job: these two resets are not a cascade.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError(null);
 
@@ -108,7 +112,6 @@ export function ConvertedLeadsExplorer({ siteId }: { siteId: string }) {
     if (cached && !cached.isStale) {
       // One-shot sync from an external system — not a cascading-render
       // risk, same justification as every other cache read in this app.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRawData(cached.data);
       setLoading(false);
       return; // fresh enough — zero network request, not just a fast one
@@ -131,8 +134,7 @@ export function ConvertedLeadsExplorer({ siteId }: { siteId: string }) {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [siteId, startIso, endIso]);
+  }, [siteId, startIso, endIso, attempt]);
 
   const sessionsRaw = React.useMemo(() => {
     if (!rawData) return [];
@@ -168,6 +170,7 @@ export function ConvertedLeadsExplorer({ siteId }: { siteId: string }) {
             <select
               value={preset}
               onChange={(e) => setPreset(e.target.value as RangePreset)}
+              aria-label="Converted between"
               className="h-9 rounded-md border border-input bg-background px-2.5 text-sm text-foreground"
             >
               <option value="3d">Last 3 days</option>
@@ -193,9 +196,29 @@ export function ConvertedLeadsExplorer({ siteId }: { siteId: string }) {
         </div>
 
         {loading && <div className="py-10 text-center text-sm text-muted-foreground">Loading conversions…</div>}
-        {!loading && error && <div className="py-10 text-center text-sm text-destructive">{error}</div>}
+        {/* A failed load can be retried in place, and an empty range offers the way out (2026-12-07). Before: the raw
+            error with no retry, and "No conversions in this range." with nothing to click. */}
+        {!loading && error && (
+          <div className="py-10 text-center text-sm">
+            <p className="text-destructive">Could not load conversions. {error}</p>
+            <Button variant="outline" size="sm" className="mt-3" onClick={() => setAttempt((n) => n + 1)}>
+              Try again
+            </Button>
+          </div>
+        )}
         {!loading && !error && cards.length === 0 && (
-          <div className="py-10 text-center text-sm text-muted-foreground">No conversions in this range.</div>
+          <div className="py-10 text-center text-sm text-muted-foreground">
+            {preset === "all" ? (
+              "No conversions yet. A lead appears here once a visitor sends one of your lead forms."
+            ) : (
+              <>
+                <p>No conversions in this range.</p>
+                <button type="button" onClick={() => setPreset("all")} className="mt-2 text-xs font-medium text-primary underline-offset-4 hover:underline">
+                  Show all time
+                </button>
+              </>
+            )}
+          </div>
         )}
 
         {!loading && !error && visibleCards.length > 0 && (

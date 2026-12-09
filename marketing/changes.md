@@ -501,3 +501,13 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
   search, date and status in one click (the address bar follows, so Back still works).
 - Docs: `app/docs/reference/leads/page.tsx` "The list itself" describes it. No marketing claim. tsc, eslint and
   docs:check pass.
+
+## 2026-12-08 app + docs: Converted leads, empty range and failed load
+- Screen: `components/leads/ConvertedLeadsExplorer.tsx` (Conversions page). Before: an empty range said "No conversions
+  in this range." with nothing to click, an empty All time said the same, and a failed load showed the raw error with
+  no retry; the range menu had no label. After: an empty range offers "Show all time"; an empty All time says "No
+  conversions yet. A lead appears here once a visitor sends one of your lead forms."; a failed load says "Could not load
+  conversions." with a Try again button; the menu is labelled "Converted between". Also moved a misplaced
+  eslint-disable comment so the file lints clean (the error was already there before this change).
+- Docs: `app/docs/reference/conversions/page.tsx` "Converted leads" mentions Show all time and Try again. No marketing
+  claim. tsc, eslint and docs:check pass.
