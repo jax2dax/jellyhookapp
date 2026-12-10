@@ -241,7 +241,8 @@ this is kind of problematic since there are many options
 "i am planning to conditionally add a closed deal?  or not status"
 
 --also another version, i want to detect high intent leads and provide it to the sales person/mark it (so based on certain conditions, if that person did those things and ended up converting , then
-
+----
+---
 ------------------------------
 "hight intent mark 2)  after that they can automatically click that and filter only those leads (this is inside the /leads page btw) , so whatever leads get listed have those requirements, but i already know i can do it with the hook, but the hook is ugly and hard to understand and even work with.
 then after that, i can even use it to display a better heading, 
@@ -502,3 +503,4 @@ Later feature
 Text them a messag(phone integration)
 ----
 ----
+-----
