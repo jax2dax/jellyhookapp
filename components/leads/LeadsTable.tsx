@@ -200,7 +200,21 @@ export function LeadsTable({
       {filtered.length === 0 ? (
         <div className="py-6 text-center text-sm text-muted-foreground">
           {leads.length === 0 ? (
-            "No leads yet. Leads appear when visitors submit forms on your site."
+            // A new site's first stop: say where to look when a test form does not show up (2026-12-09).
+            <>
+              <p>No leads yet. A lead appears here when a visitor sends a form on your site.</p>
+              <p className="mt-2 text-xs">
+                Sent a test form and nothing showed up?{" "}
+                <AppLink href="/platform/settings?section=connection" className="font-medium text-primary underline-offset-4 hover:underline">
+                  Check that data is arriving
+                </AppLink>{" "}
+                or{" "}
+                <AppLink href="/platform/settings?section=forms" className="font-medium text-primary underline-offset-4 hover:underline">
+                  see which forms count as leads
+                </AppLink>
+                .
+              </p>
+            </>
           ) : (
             // Name what is hiding the leads, and one click to undo all of it (2026-12-07). The old text was
             // "No leads match this search/date/filter." with no way back but resetting each control by hand.

@@ -511,3 +511,10 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
   eslint-disable comment so the file lints clean (the error was already there before this change).
 - Docs: `app/docs/reference/conversions/page.tsx` "Converted leads" mentions Show all time and Try again. No marketing
   claim. tsc, eslint and docs:check pass.
+
+## 2026-12-09 app + docs: Leads page before the first lead
+- Screen: `components/leads/LeadsTable.tsx`. Before: "No leads yet. Leads appear when visitors submit forms on your
+  site." and nothing to click. After: the same sentence, plus "Sent a test form and nothing showed up? Check that data
+  is arriving (Settings, Connection) or see which forms count as leads (Settings, Lead forms)." Links go through AppLink,
+  so the home page demo stays inside its sandbox.
+- Docs: `app/docs/reference/leads/page.tsx` "The list itself". No marketing claim. tsc, eslint and docs:check pass.

@@ -74,7 +74,8 @@ export default function LeadsReferencePage() {
             Capped to a fixed height with its own scroll rather than stretching the page indefinitely. Click a
             lead&apos;s name to open their full profile. When your search and filters hide every lead, the list says which
             ones are on (for example: search &quot;anna&quot;, not reviewed yet) and <strong>Clear search and filters</strong> brings
-            back all leads in one click.
+            back all leads in one click. Before the first lead arrives, the list links to Settings → Connection (is data arriving?)
+            and Settings → Lead forms (which forms count as leads).
           </p>
         </div>
       </div>

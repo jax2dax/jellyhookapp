@@ -2168,3 +2168,7 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-12-08: Converted leads empty and error states
 - The Conversions page's Converted leads list now offers Show all time on an empty range and Try again on a failed
   load. Docs updated. The file now passes eslint (a misplaced disable comment fixed).
+
+## 2026-12-09: Leads page points a new site to Connection and Lead forms
+- With no leads yet, the Leads table links to Settings → Connection and Settings → Lead forms, the two places to check
+  when a test form does not appear. Docs updated.
