@@ -501,6 +501,12 @@ Later feature
 
 --------------------------------------------
 Text them a messag(phone integration)
+
+
+
+--------
+
+UI CHANGE---gsap animation
 ----
 ----
 -----
