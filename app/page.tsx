@@ -14,6 +14,7 @@ import { LeadsShowcase } from "@/components/showcase/LeadsShowcase";
 import { JourneyChart } from "@/components/showcase/v2/JourneyChart";
 import { QuestionFlip } from "@/components/showcase/v2/QuestionFlip";
 import { CoverArt } from "@/components/showcase/v2/CoverArt";
+import { WaveBackground } from "@/components/showcase/v2/WaveBackground";
 import Image from "next/image";
 import { HubSpotLogo } from "@/components/notifications/Brand";
 import { MarketingThemeStyles } from "@/components/marketing/MarketingTheme";
@@ -103,8 +104,10 @@ function Columns({ items }: { items: string[][] }) {
 
 export default function Home() {
   return (
-    <div className={`v2 ${v2FontVariables} min-h-screen overflow-x-clip`}>
+    <div className={`v2 ${v2FontVariables} relative isolate min-h-screen overflow-x-clip`}>
       <Reveal />
+      {/* pale green water behind every section (isolate keeps it above the page white, under the content) */}
+      <WaveBackground />
 
       {/* masthead */}
       <header className={WRAP}>

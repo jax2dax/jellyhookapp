@@ -518,3 +518,14 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
   is arriving (Settings, Connection) or see which forms count as leads (Settings, Lead forms)." Links go through AppLink,
   so the home page demo stays inside its sandbox.
 - Docs: `app/docs/reference/leads/page.tsx` "The list itself". No marketing claim. tsc, eslint and docs:check pass.
+
+## 2026-12-13 landing: pale green water behind the whole page (GSAP)
+- Page: `app/page.tsx` (+ new `components/showcase/v2/WaveBackground.tsx`, `gsap` 3.13.0 added). Before: plain white
+  background behind every section. After: one fixed layer behind all sections with three very pale green waves
+  (--spot at 3 to 5.5%, fading out toward the bottom of the screen) that drift slowly and swell a little while the page
+  is scrolled, then settle. Founder's choices (2026-12-13): behind the whole page, barely there, slow drift + scroll
+  swell, cover art waves kept as they are.
+- prefers-reduced-motion: drawn once, never moves. Never takes clicks (pointer-events none). Sections with their own
+  background (the dark "try it" block, the pale panel) cover it. No copy or claim changed.
+- Checked: screenshots at 1440x900, 1440x2600 and 600 wide; text contrast unchanged in practice (crest pixels around
+  rgb(245,249,247) behind body text). tsc and eslint pass.

@@ -2172,3 +2172,8 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 ## 2026-12-09: Leads page points a new site to Connection and Lead forms
 - With no leads yet, the Leads table links to Settings → Connection and Settings → Lead forms, the two places to check
   when a test form does not appear. Docs updated.
+
+## 2026-12-13: landing page background water (GSAP)
+- New `components/showcase/v2/WaveBackground.tsx`: a fixed, very pale green wave layer behind the whole home page,
+  drifting and swelling a little on scroll, still under reduced motion. `gsap` 3.13.0 added to package.json. Not
+  checked on a real phone yet (only 600px wide in headless Chrome).

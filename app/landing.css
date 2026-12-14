@@ -27,6 +27,8 @@
 }
 .v2 .v2-num { font-variant-numeric: tabular-nums; }
 
+/* background water (components/showcase/v2/WaveBackground.tsx, GSAP): a fixed pale green layer behind every section;
+   it handles prefers-reduced-motion itself, so it is not in the media query below */
 /* motion grammar (components/showcase/v2/Reveal.tsx): only elements below the fold at load wait, then settle once */
 @media (prefers-reduced-motion: no-preference) {
   .v2 [data-reveal].v2-wait { transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0ms); }
