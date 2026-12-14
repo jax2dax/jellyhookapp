@@ -27,6 +27,15 @@
 }
 .v2 .v2-num { font-variant-numeric: tabular-nums; }
 
+/* a green marker stroke under a headline phrase, swept in on scroll by LandingMotion.tsx (starts empty) */
+.v2 [data-sweep] {
+  background-image: linear-gradient(rgba(95, 211, 141, 0.42), rgba(95, 211, 141, 0.42));
+  background-repeat: no-repeat;
+  background-position: 0 86%;
+  background-size: 0% 0.32em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 /* background water (components/showcase/v2/WaveBackground.tsx, GSAP): a fixed pale green layer behind every section;
    it handles prefers-reduced-motion itself, so it is not in the media query below */
 /* motion grammar (components/showcase/v2/Reveal.tsx): only elements below the fold at load wait, then settle once */

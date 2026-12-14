@@ -15,6 +15,9 @@ import { JourneyChart } from "@/components/showcase/v2/JourneyChart";
 import { QuestionFlip } from "@/components/showcase/v2/QuestionFlip";
 import { CoverArt } from "@/components/showcase/v2/CoverArt";
 import { WaveBackground } from "@/components/showcase/v2/WaveBackground";
+import { HeroHeadline } from "@/components/showcase/v2/HeroHeadline";
+import { SignalBanner } from "@/components/showcase/v2/SignalBanner";
+import { LandingMotion } from "@/components/showcase/v2/LandingMotion";
 import Image from "next/image";
 import { HubSpotLogo } from "@/components/notifications/Brand";
 import { MarketingThemeStyles } from "@/components/marketing/MarketingTheme";
@@ -38,7 +41,7 @@ const RULE_COL = "lg:border-l lg:border-[var(--ink)] lg:pl-12";
 
 function Cta({ href = "/sign-up", children }: { href?: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="group inline-flex h-14 w-fit items-center gap-3 bg-[var(--spot)] px-8 v2-caps text-[13px] text-white transition-colors duration-300 hover:bg-[var(--ink)]">
+    <Link href={href} data-spark className="group inline-flex h-14 w-fit items-center gap-3 bg-[var(--spot)] px-8 v2-caps text-[13px] text-white transition-colors duration-300 hover:bg-[var(--ink)]">
       {children}
       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
     </Link>
@@ -108,6 +111,8 @@ export default function Home() {
       <Reveal />
       {/* pale green water behind every section (isolate keeps it above the page white, under the content) */}
       <WaveBackground />
+      {/* sparks on the main buttons, marker sweeps under green headline phrases */}
+      <LandingMotion />
 
       {/* masthead */}
       <header className={WRAP}>
@@ -123,7 +128,7 @@ export default function Home() {
             <Link href="/docs" className="transition-colors hover:text-[var(--spot)]">Docs</Link>
             <Link href="/pricing" className="transition-colors hover:text-[var(--spot)]">Pricing</Link>
             <Link href="/sign-in" className="transition-colors hover:text-[var(--spot)]">Sign in</Link>
-            <Link href="/sign-up" className="bg-[var(--ink)] px-4 py-2.5 text-[var(--paper)] transition-colors hover:bg-[var(--spot)]">Try it free</Link>
+            <Link href="/sign-up" data-spark className="bg-[var(--ink)] px-4 py-2.5 text-[var(--paper)] transition-colors hover:bg-[var(--spot)]">Try it free</Link>
           </nav>
         </div>
         <div className="h-[6px] bg-[var(--ink)]" />
@@ -137,9 +142,7 @@ export default function Home() {
         {/* 01 hero (ledger 1, 2, 23, 26) */}
         <section className="grid lg:grid-cols-[7fr_5fr]">
           <div className="py-12 lg:py-16 lg:pr-12">
-            <h1 className="v2-serif text-[clamp(3rem,6.2vw,6rem)] leading-[0.98] tracking-[-0.025em]">
-              Stop treating every lead like a <span className="text-[var(--spot)]">stranger</span>.
-            </h1>
+            <HeroHeadline className="v2-serif text-[clamp(3rem,6.2vw,6rem)] leading-[0.98] tracking-[-0.025em]" />
             <p className="v2-dek mt-8 max-w-[36rem] text-[19px] leading-[1.6]">
               Your leads have already told you something through their behavior. What they visited, what they read, where they
               hesitated, and what brought them to your website.
@@ -148,7 +151,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-3">
                 <Cta>Try Jellyhook for free</Cta>
                 {/* the full demo, no sign-up: for visitors (and ad clicks) who want to see it work first */}
-                <Link href="/demo" className="group inline-flex h-14 items-center gap-3 border-2 border-[var(--ink)] px-7 v2-caps text-[13px] transition-colors hover:border-[var(--spot)] hover:text-[var(--spot)]">
+                <Link href="/demo" data-spark className="group inline-flex h-14 items-center gap-3 border-2 border-[var(--ink)] px-7 v2-caps text-[13px] transition-colors hover:border-[var(--spot)] hover:text-[var(--spot)]">
                   See the demo
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
@@ -171,12 +174,17 @@ export default function Home() {
             </p>
           ))}
         </section>
+      </main>
 
+      {/* the green band: what a visit tells you, always moving (ledger 2, 3, 4, 23, 24) */}
+      <SignalBanner />
+
+      <main className={WRAP}>
         {/* 02 no extra questions: qualify from the visit, not from more form fields (ledger 2, 3, 4, 23) */}
         <section className="py-20">
           <div className="grid gap-8 lg:grid-cols-2">
             <h2 data-reveal="rise" className={H2}>
-              Long forms scare off big buyers. <span className="text-[var(--spot)]">Chatbots annoy them.</span>
+              Long forms scare off big buyers. <span data-sweep className="text-[var(--spot)]">Chatbots annoy them.</span>
             </h2>
             <p data-reveal="rise" className={"self-end " + BODY + " " + RULE_COL}>
               Jellyhook qualifies a lead from what they already did on your site: the pages they read, how long they stayed, how far
@@ -289,7 +297,7 @@ export default function Home() {
         <section className="py-20">
           <div className="grid gap-8 lg:grid-cols-2">
             <h2 data-reveal="rise" className={H2}>
-              Tell Jellyhook what matters. <span className="text-[var(--spot)]">Let it flag the signals.</span>
+              Tell Jellyhook what matters. <span data-sweep className="text-[var(--spot)]">Let it flag the signals.</span>
             </h2>
             <p data-reveal="rise" className={"self-end " + BODY + " " + RULE_COL}>
               Not every lead is ready to buy. Not every action means the same thing. Define the behaviors that matter to your business
@@ -383,7 +391,7 @@ export default function Home() {
         <section className="py-20">
           <div className="grid gap-8 lg:grid-cols-2">
             <h2 data-reveal="rise" className={H2}>
-              Define your ideal lead. <span className="text-[var(--spot)]">Find the ones who match.</span>
+              Define your ideal lead. <span data-sweep className="text-[var(--spot)]">Find the ones who match.</span>
             </h2>
             <div data-reveal="rise" className={"space-y-4 self-end " + BODY + " " + RULE_COL}>
               <p>
@@ -493,7 +501,7 @@ export default function Home() {
         <Rule />
         <section className="py-20">
           <h2 data-reveal="rise" className={H2 + " max-w-[22ch]"}>
-            The big marketing suites can do this. <span className="text-[var(--spot)]">At a price a lean sales team never pays.</span>
+            The big marketing suites can do this. <span data-sweep className="text-[var(--spot)]">At a price a lean sales team never pays.</span>
           </h2>
           <div className="mt-12 grid border-t-4 border-[var(--ink)] lg:grid-cols-2">
             <div data-reveal="rise" className="py-8 lg:pr-12">
@@ -529,7 +537,7 @@ export default function Home() {
         <section className="grid py-20 lg:grid-cols-[7fr_5fr]">
           <div className="lg:pr-12">
             <h2 data-reveal="rise" className="v2-serif text-[clamp(2.6rem,5.4vw,5rem)] leading-[1] tracking-[-0.025em]">
-              Filter out the noise. <span className="text-[var(--spot)]">Find your whale.</span>
+              Filter out the noise. <span data-sweep className="text-[var(--spot)]">Find your whale.</span>
             </h2>
             <p className={"mt-8 max-w-[34rem] " + BODY}>
               Your next high-quality lead might already be browsing your website. Know what they explored. Understand the signals they

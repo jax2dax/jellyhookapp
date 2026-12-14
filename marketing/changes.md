@@ -529,3 +529,20 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
   background (the dark "try it" block, the pale panel) cover it. No copy or claim changed.
 - Checked: screenshots at 1440x900, 1440x2600 and 600 wide; text contrast unchanged in practice (crest pixels around
   rgb(245,249,247) behind body text). tsc and eslint pass.
+
+## 2026-12-13 landing: more motion (GSAP), founder: "it looks dead"
+- Hero h1 (`components/showcase/v2/HeroHeadline.tsx`): before, a still heading; after, the words rise in one by one,
+  "stranger" lands letter by letter, a hand-drawn green stroke draws under it and shimmers. Same sentence, read as one
+  sentence by screen readers (aria-label).
+- New green band below the hero (`components/showcase/v2/SignalBanner.tsx`): an endless ticker of what a visit tells you
+  (Pages visited, Headings reached, Time on each page, Scroll depth, Time per form field, Forms started never sent,
+  Previous visits, Intent markers, Slack alerts; ledger rows 2, 3, 4, 23, 24). Speeds up with scrolling and turns
+  around when scrolling up.
+- Sparks (`components/showcase/v2/LandingMotion.tsx`): green bursts from the pointer on hover and click of the main
+  buttons (Try Jellyhook for free, See the demo, Try it free, every Cta). Green marker sweeps under five green headline
+  phrases when they scroll into view ([data-sweep]).
+- Background water (`WaveBackground.tsx`): waves raised from 3-5.5% to 5-9.5% green, plus 16 small green sparks rising
+  out of them.
+- All of it is still under prefers-reduced-motion (sweeps shown drawn, no sparks, no ticker). No copy claims added
+  beyond the ledger. Checked: screenshots at 1440 wide (top, 1500 and 2400 tall), mid-entrance, 600 wide. tsc and
+  eslint pass.

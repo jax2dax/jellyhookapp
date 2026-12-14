@@ -2177,3 +2177,8 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 - New `components/showcase/v2/WaveBackground.tsx`: a fixed, very pale green wave layer behind the whole home page,
   drifting and swelling a little on scroll, still under reduced motion. `gsap` 3.13.0 added to package.json. Not
   checked on a real phone yet (only 600px wide in headless Chrome).
+
+## 2026-12-13: landing page motion pass (GSAP)
+- Hero headline entrance with a drawn green stroke, a green ticker band under the hero, spark bursts on the main
+  buttons, marker sweeps under green headline phrases, stronger background waves with rising sparks. All off under
+  reduced motion. Hover sparks and the scroll-driven ticker speed were not checked in a real browser (headless only).
