@@ -16,7 +16,6 @@ import { QuestionFlip } from "@/components/showcase/v2/QuestionFlip";
 import { CoverArt } from "@/components/showcase/v2/CoverArt";
 import { WaveBackground } from "@/components/showcase/v2/WaveBackground";
 import { HeroHeadline } from "@/components/showcase/v2/HeroHeadline";
-import { SignalBanner } from "@/components/showcase/v2/SignalBanner";
 import { LandingMotion } from "@/components/showcase/v2/LandingMotion";
 import Image from "next/image";
 import { HubSpotLogo } from "@/components/notifications/Brand";
@@ -174,21 +173,15 @@ export default function Home() {
             </p>
           ))}
         </section>
-      </main>
-
-      {/* the green band: what a visit tells you, always moving (ledger 2, 3, 4, 23, 24) */}
-      <SignalBanner />
-
-      <main className={WRAP}>
         {/* 02 no extra questions: qualify from the visit, not from more form fields (ledger 2, 3, 4, 23) */}
         <section className="py-20">
           <div className="grid gap-8 lg:grid-cols-2">
             <h2 data-reveal="rise" className={H2}>
-              Long forms scare off big buyers. <span data-sweep className="text-[var(--spot)]">Chatbots annoy them.</span>
+              Forms? Keep them short. <span data-sweep className="text-[var(--spot)]">Keep them frictionless.</span>
             </h2>
             <p data-reveal="rise" className={"self-end " + BODY + " " + RULE_COL}>
               Jellyhook qualifies a lead from what they already did on your site: the pages they read, how long they stayed, how far
-              they scrolled, how they filled in your form. Keep your form short. Let their visit tell you the rest.
+              they scrolled, how they filled in your form. Let their visit tell you the rest.
             </p>
           </div>
           <div className="mt-14 grid border-t-4 border-[var(--ink)] lg:grid-cols-3">

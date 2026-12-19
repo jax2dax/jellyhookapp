@@ -10,7 +10,7 @@
 //
 // Motion rules: prefers-reduced-motion draws the waves once and never moves them; the ticker stops while the tab is
 // hidden (requestAnimationFrame does that by itself); the layer never takes clicks. The cover art's own waves
-// (CoverArt.tsx) are left as they are.
+// (CoverArt.tsx) are left as they are. The rising green dots were removed on 2026-12-18 (founder: "pointless").
 "use client";
 
 import * as React from "react";
@@ -43,11 +43,8 @@ function wavePath(w: (typeof WAVES)[number], t: number, swell: number): string {
   return d + ` L${W} ${H} Z`;
 }
 
-const SPARKS = 16; // small green dots that rise out of the water and fade, each on its own loop
-
 export function WaveBackground() {
   const paths = React.useRef<(SVGPathElement | null)[]>([]);
-  const sparks = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const draw = (t: number, swell: number) => {
@@ -75,22 +72,6 @@ export function WaveBackground() {
       calm = setTimeout(() => toSwell(0), 160);
     };
 
-    // rising sparks: each starts low at a random spot, drifts up and sideways, glows, fades, and starts again
-    const dots = Array.from(sparks.current?.children ?? []) as HTMLElement[];
-    const rises = dots.map((dot) => {
-      const d = gsap.utils.random(4, 8);
-      const tl = gsap.timeline({ repeat: -1, repeatRefresh: true, delay: gsap.utils.random(0, 6) });
-      tl.fromTo(
-        dot,
-        { x: () => gsap.utils.random(0, window.innerWidth), y: () => gsap.utils.random(140, 230), scale: () => gsap.utils.random(0.5, 1.2) },
-        { x: () => "+=" + gsap.utils.random(-60, 60), y: () => gsap.utils.random(-120, -30), duration: d, ease: "sine.inOut" },
-        0,
-      )
-        .fromTo(dot, { opacity: 0 }, { opacity: 0.9, duration: d * 0.25, ease: "sine.out" }, 0)
-        .to(dot, { opacity: 0, duration: d * 0.35, ease: "sine.in" }, d * 0.65);
-      return tl;
-    });
-
     const tick = (time: number) => draw(time, state.swell);
     gsap.ticker.add(tick);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -99,7 +80,6 @@ export function WaveBackground() {
       window.removeEventListener("scroll", onScroll);
       clearTimeout(calm);
       gsap.killTweensOf(state);
-      rises.forEach((r) => r.kill());
     };
   }, []);
 
@@ -122,11 +102,6 @@ export function WaveBackground() {
           />
         ))}
       </svg>
-      <div ref={sparks} className="absolute inset-0">
-        {Array.from({ length: SPARKS }, (_, i) => (
-          <span key={i} className="absolute left-0 top-0 h-1.5 w-1.5 rounded-full opacity-0" style={{ background: i % 3 ? "#5fd38d" : "var(--spot)", boxShadow: "0 0 8px 2px rgba(95,211,141,0.55)" }} />
-        ))}
-      </div>
     </div>
   );
 }

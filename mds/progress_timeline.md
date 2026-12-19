@@ -2182,3 +2182,8 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 - Hero headline entrance with a drawn green stroke, a green ticker band under the hero, spark bursts on the main
   buttons, marker sweeps under green headline phrases, stronger background waves with rising sparks. All off under
   reduced motion. Hover sparks and the scroll-driven ticker speed were not checked in a real browser (headless only).
+
+## 2026-12-18 landing: new section 02 headline, background dots removed
+- Headline "Forms? Keep them short. Keep them frictionless." replaces "Long forms scare off big buyers. Chatbots annoy them."
+- Rising green dots in the background waves removed. Logged in marketing/changes.md.
+- 2026-12-18, later: the moving green ticker band under the hero is removed and its file deleted.

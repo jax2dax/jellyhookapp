@@ -546,3 +546,10 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - All of it is still under prefers-reduced-motion (sweeps shown drawn, no sparks, no ticker). No copy claims added
   beyond the ledger. Checked: screenshots at 1440 wide (top, 1500 and 2400 tall), mid-entrance, 600 wide. tsc and
   eslint pass.
+
+## 2026-12-18 landing: section 02 headline, and the rising green dots removed
+- Page: `app/page.tsx`, section 02. Before: "Long forms scare off big buyers. Chatbots annoy them." After: "Forms? Keep them short. Keep them frictionless." (founder's wording; the green sweep moved to the second sentence).
+- Body under it: dropped "Keep your form short." since the headline now says it. Rest unchanged.
+- `components/showcase/v2/WaveBackground.tsx`: removed the 16 small green dots rising out of the background waves (founder: pointless). The waves and the button spark bursts stay.
+- No new claim: the headline is advice, not a product claim.
+- 2026-12-18, later: removed the moving green ticker band (`SignalBanner.tsx`, deleted) under the hero. Founder: it read like an ad. Section 02 follows the hero directly again.
