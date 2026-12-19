@@ -54,14 +54,13 @@ export function IssueHookBox() {
           )}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--ink)] py-0 pl-5">
-          <span className="v2-caps text-[10px] text-[var(--ink-soft)]">Pages · time · scroll · headings · answers</span>
+          <span className="v2-caps text-[10px] text-[var(--ink-soft)]">Filter what matters</span>
           <button type="submit" className="group inline-flex h-12 items-center gap-3 bg-[var(--ink)] px-6 v2-caps text-[12px] text-[var(--paper)] transition-colors hover:bg-[var(--spot)] focus-visible:bg-[var(--spot)]">
             Hook it
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
       </div>
-      <p className="mt-3 text-[14px] leading-relaxed text-[var(--ink-soft)]">Write it in your own words. Free during early access.</p>
     </form>
   );
 }

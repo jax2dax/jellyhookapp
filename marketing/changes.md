@@ -553,3 +553,4 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - `components/showcase/v2/WaveBackground.tsx`: removed the 16 small green dots rising out of the background waves (founder: pointless). The waves and the button spark bursts stay.
 - No new claim: the headline is advice, not a product claim.
 - 2026-12-18, later: removed the moving green ticker band (`SignalBanner.tsx`, deleted) under the hero. Founder: it read like an ad. Section 02 follows the hero directly again.
+- 2026-12-18, later: hero. Hook box footer "Pages · time · scroll · headings · answers" is now "Filter what matters". Removed "Write it in your own words. Free during early access." under the box. Under the buttons, "One simple script to install. Too technical? Use Google Tag Manager." is now "One script and you are done." (founder's wording).

@@ -155,7 +155,7 @@ export default function Home() {
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
-              <span className="text-[15px] text-[var(--ink-soft)]">One simple script to install. Too technical? Use Google Tag Manager.</span>
+              <span className="text-[15px] text-[var(--ink-soft)]">One script and you are done.</span>
             </div>
           </div>
           <div className="border-t border-[var(--ink)] py-12 lg:border-l lg:border-t-0 lg:py-16 lg:pl-12">
