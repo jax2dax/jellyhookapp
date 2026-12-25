@@ -554,3 +554,8 @@ page (ledger 1-4, 16, 23). The lead route is labelled "Example data".
 - No new claim: the headline is advice, not a product claim.
 - 2026-12-18, later: removed the moving green ticker band (`SignalBanner.tsx`, deleted) under the hero. Founder: it read like an ad. Section 02 follows the hero directly again.
 - 2026-12-18, later: hero. Hook box footer "Pages · time · scroll · headings · answers" is now "Filter what matters". Removed "Write it in your own words. Free during early access." under the box. Under the buttons, "One simple script to install. Too technical? Use Google Tag Manager." is now "One script and you are done." (founder's wording).
+
+## 2026-12-25 landing: setup steps in plain words
+- Page: `app/page.tsx`, section 09 (STEPS). Before: "Install Jellyhook / Add one script to your website.", "Configure your tracking / Use the supported setup for your site, including Google Tag Manager if you prefer a no-code installation.", "Let visitors browse / Jellyhook records the supported page, engagement, and form events.", "Investigate your leads / Explore lead journeys, configure intent markers, and uncover opportunities to improve your outreach and conversion process."
+- After: "Add the script / Paste one line into your site.", "Or use Tag Manager / No access to the code? Add it as a Custom HTML tag in Google Tag Manager.", "Visitors browse / Jellyhook records the pages they read, how long they stay, how far they scroll, the headings they reach and how they fill in your form.", "Open a lead / See what they did before they sent the form. Call with that in mind."
+- Why: the old text was vague ("supported events", "uncover opportunities") and step 2 was not a real step. Claims: ledger 1, 2, 3, 4, 23, 26.

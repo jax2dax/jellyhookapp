@@ -85,10 +85,10 @@ const CRM = [
 ];
 
 const STEPS = [
-  ["Install Jellyhook", "Add one script to your website."],
-  ["Configure your tracking", "Use the supported setup for your site, including Google Tag Manager if you prefer a no-code installation."],
-  ["Let visitors browse", "Jellyhook records the supported page, engagement, and form events."],
-  ["Investigate your leads", "Explore lead journeys, configure intent markers, and uncover opportunities to improve your outreach and conversion process."],
+  ["Add the script", "Paste one line into your site."],
+  ["Or use Tag Manager", "No access to the code? Add it as a Custom HTML tag in Google Tag Manager."],
+  ["Visitors browse", "Jellyhook records the pages they read, how long they stay, how far they scroll, the headings they reach and how they fill in your form."],
+  ["Open a lead", "See what they did before they sent the form. Call with that in mind."],
 ];
 
 function Columns({ items }: { items: string[][] }) {

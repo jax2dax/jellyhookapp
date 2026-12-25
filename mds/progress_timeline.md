@@ -2188,3 +2188,5 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 - Rising green dots in the background waves removed. Logged in marketing/changes.md.
 - 2026-12-18, later: the moving green ticker band under the hero is removed and its file deleted.
 - 2026-12-18, later: hero copy. "Filter what matters" on the Hook box, the line under it removed, "One script and you are done." under the buttons.
+
+## 2026-12-25 landing: setup steps rewritten in plain words (marketing/changes.md)
