@@ -251,6 +251,7 @@ then after that, i can even use it to display a better heading,
 -lead nurturing using the hook (specialized ai summurizing the lead's journey so the person can understand it better)
 
 - export csv feature
+-
 
 markers market (pro markers..):
 /********************************/
@@ -508,7 +509,7 @@ Text them a messag(phone integration)
 --------
 
 UI CHANGE---gsap animation
-(landing)
+(landing) reword /rebase
 ----
 ----
 -----
