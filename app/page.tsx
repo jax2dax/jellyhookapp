@@ -65,11 +65,11 @@ const Rule = ({ h = 6 }: { h?: number }) => <div data-reveal="rule" className="b
 
 
 const JOURNEY = [
-  ["Pages visited", "Follow their path from the first recorded visit to conversion."],
-  ["Reading behavior", "See which headings and content sections they reached."],
-  ["Engagement", "Inspect time spent, scroll depth, and recorded interactions."],
-  ["Form behavior", "Investigate field-level time and forms started but never submitted."],
-  ["Previous visits", "Connect eligible browsing history to the lead when they submit a supported form."],
+  ["Pages visited", "Every page they opened, in order, from their first recorded visit to the form."],
+  ["Reading behavior", "Which headings they reached on each page, and which they never got to."],
+  ["Engagement", "How long they stayed on each page and how far down they scrolled."],
+  ["Form behavior", "Time spent on each field, and forms they started but never sent."],
+  ["Previous visits", "Earlier visits from the same browser, linked to the lead once they send a form."],
 ];
 
 const MARKERS = [

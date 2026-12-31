@@ -2190,3 +2190,5 @@ The founder's control room: every site's traffic, leads, marks, hooks, form-to-S
 - 2026-12-18, later: hero copy. "Filter what matters" on the Hook box, the line under it removed, "One script and you are done." under the buttons.
 
 ## 2026-12-25 landing: setup steps rewritten in plain words (marketing/changes.md)
+
+## 2026-12-31 landing: "what a lead did" list rewritten in plain words (marketing/changes.md)
